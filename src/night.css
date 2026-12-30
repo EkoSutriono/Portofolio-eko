@@ -1,0 +1,109 @@
+/* The landscape is drawn in layers, from the sky to the flowers. */
+[data-theme="dark"] .hero {
+  --navy: #070f2a;
+  --gold: #ffd27d;
+  --cloud: #364876;
+  --hills: #385991;
+  --horizon: #6e83bf;
+  --bank: #899fd7;
+  --field: #42699a;
+  --ridge: #2b5384;
+  --trail: #a9cbf6;
+  --grass: #204270;
+  --bush: #173254;
+  --pine: #0a203c;
+  --fern: #22547a;
+  --leaf: #4985a0;
+  --butter: #ffdc91;
+  --ivory: #bbd5ff;
+  --poppy: #e88789;
+}
+.night-sky, .fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s, visibility .5s;
+}
+.night-sky {
+  background: radial-gradient(ellipse 80% 64% at 50% 99%, #6662ad, transparent 88%),
+    linear-gradient(#0b1231, #152759 57%, #2c4988);
+}
+[data-theme="dark"] :is(.night-sky, .fireflies) { opacity: 1; visibility: visible }
+.daylight { transition: opacity .25s }
+[data-theme="dark"] .daylight { opacity: 0 }
+[data-theme="dark"] .cloud { opacity: .7 }
+.moon {
+  position: absolute;
+  width: min(11vw, 17svh);
+  left: 20%;
+  top: 15.5%;
+  filter: drop-shadow(0 0 9px #ffcc6845) drop-shadow(0 0 36px #fdb96855);
+  translate: 0 40%;
+  rotate: -18deg;
+  transition: translate .65s ease-out, rotate .65s ease-out;
+}
+[data-theme="dark"] .moon { translate: 0 0; rotate: 0deg }
+.starlight, .fireflies i {
+  position: absolute;
+  width: clamp(2px, .23vw, 5px);
+  aspect-ratio: 1;
+  background: #fff7d6;
+  border-radius: 50%;
+  box-shadow: 0 0 7px #ffedb6a3;
+}
+.starlight:nth-child(3n) { width: 2px; background: #c8e5ff }
+.starlight:nth-child(5n + 1) {
+  width: clamp(8px, 1.08vw, 18px);
+  background: #ffe5ad;
+  clip-path: polygon(50% 0, 62% 37%, 96% 50%, 62% 59%, 50% 100%, 38% 60%, 4% 50%, 38% 37%);
+}
+.fireflies i {
+  width: clamp(3px, .38vw, 8px);
+  background: #fffbba;
+  box-shadow: 0 0 4px 1px #ffda84, 0 0 14px 4px #ffc9588c;
+}
+.meteor {
+  position: absolute;
+  top: 22%;
+  left: 74%;
+  width: 10vw;
+  height: 2px;
+  rotate: -26deg;
+  background: linear-gradient(90deg, #fff1ca, transparent);
+  opacity: 0;
+}
+.meteor::before {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin-top: -1.5px;
+  border-radius: 50%;
+  background: #fff9df;
+  box-shadow: 0 0 8px #ffeaad;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero, .meadow path, .greenery path, .cloud, .prop path, .prop rect {
+    transition: fill .45s, stroke .45s, background-color .5s;
+  }
+  [data-theme="dark"] .starlight { animation: shimmer 3.2s ease-in-out infinite alternate }
+  [data-theme="dark"] .fireflies i { animation: float 4.1s ease-in-out infinite alternate }
+  [data-theme="dark"] .meteor { animation: shooting-star 10s 1.3s ease-in infinite }
+}
+@keyframes shimmer { from { opacity: .3; scale: .78 } to { opacity: 1; scale: 1.1 } }
+@keyframes float {
+  from { opacity: .24; translate: -4px 6px }
+  60% { opacity: .98; translate: 6px -8px }
+  to { opacity: .54; translate: -2px -18px }
+}
+@keyframes shooting-star {
+  0% { opacity: 0; transform: translateX(70%) scaleX(.25) }
+  3% { opacity: .9 }
+  11%, 100% { opacity: 0; transform: translateX(-80%) scaleX(1.25) }
+}
+@media (max-width: 700px) {
+  .moon { width: 14vw; left: 15%; top: 15.5% }
+  .starlight:nth-child(n+32) { display: none }
+}
