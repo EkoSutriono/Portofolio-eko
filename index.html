@@ -10,7 +10,11 @@
         let theme
         try { theme = localStorage.getItem('theme') } catch {}
         const root = document.documentElement
-        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme
+        if (/^\/v2\/?$/.test(location.pathname)) {
+          root.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#faf9f6'
+        }
+        else if (theme === 'light' || theme === 'dark') root.dataset.theme = theme
         else if (matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark'
         if (root.dataset.theme === 'dark') root.style.colorScheme = 'dark'
       }
@@ -21,6 +25,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/entry.jsx"></script>
   </body>
 </html>

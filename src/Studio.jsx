@@ -1,6 +1,6 @@
 ﻿// Interactive illustrations for the two portfolio links.
-const ink = '#113f41'
-const cream = '#fff5ce'
+const ink = 'var(--outline, #113f41)'
+const cream = 'var(--shell, #fff5ce)'
 const red = '#f55432'
 const yellow = '#ffbf10'
 
@@ -67,7 +67,8 @@ function Whale() {
   return (
     <g stroke="none">
       <path fill="var(--sky)" d="M80 135Q82 114 102 115L221 113Q249 111 247 144L246 251Q247 278 222 277L104 278Q78 278 79 254Z" />
-      <path d="M94 153q0-10 11-10q7-19 23-7q11-5 17 7q11-1 11 10ZM155 258q1-11 14-11q8-22 28-9q13-6 17 6q17 1 15 14Z" fill={cream} />
+      <path className="daylight" d="M94 153q0-10 11-10q7-19 23-7q11-5 17 7q11-1 11 10ZM155 258q1-11 14-11q8-22 28-9q13-6 17 6q17 1 15 14Z" fill={cream} />
+      <path className="book-moon" fill="var(--gold)" d="M135 124a18 18 0 1 0 16 25Q125 153 135 124Z" />
       <path d="M100 192C125 147 161 180 190 189Q208 195 216 178Q198 170 208 156Q221 159 223 169Q232 156 242 161Q243 176 225 181C213 222 143 244 100 192Z" fill="var(--navy)" />
       <path d="M101 193Q124 203 147 198Q169 192 177 201Q184 208 200 204Q142 242 101 193" fill={cream} />
       <path d="M144 202Q148 224 182 226Q166 201 153 197M157 179Q158 165 168 162L171 184" fill="var(--navy)" />
@@ -88,7 +89,7 @@ export function Sketchpad() {
           <rect x="58" y="81" width="242" height="289" rx="18" fill="#b63421" />
           <rect x="52" y="73" width="241" height="290" rx="13" fill="#f26437" />
           <rect x="49" y="68" width="232" height="282" rx="12" fill="#e6ce86" />
-          <rect x="46" y="60" width="229" height="281" rx="13" fill="#fffbe7" />
+          <rect x="46" y="60" width="229" height="281" rx="13" fill="var(--shell, #fffbe7)" />
           <path fill="none" d="M60 328Q150 330 257 326" stroke="#e0c997" strokeWidth="3" />
           {Array.from({ length: 7 }, (_, i) =>
             <g key={i} transform={'translate(' + (70 + i * 30) + ' 60)'}>

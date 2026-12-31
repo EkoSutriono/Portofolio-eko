@@ -17,7 +17,13 @@
   --butter: #ffdc91;
   --ivory: #bbd5ff;
   --poppy: #e88789;
+  --outline: #091834;
+  --shell: #c2d4ef;
 }
+.book-moon { opacity: 0 }
+[data-theme="dark"] .book-moon { opacity: 1 }
+[data-theme="dark"] .code-sign { stroke: #8affe2; filter: drop-shadow(0 0 7px #53e7e4b3) }
+[data-theme="dark"] .glints { display: none }
 .night-sky, .fireflies {
   position: absolute;
   inset: 0;
@@ -105,5 +111,5 @@
 }
 @media (max-width: 700px) {
   .moon { width: 14vw; left: 15%; top: 15.5% }
-  .starlight:nth-child(n+32) { display: none }
+  .starlight:nth-child(n+32), [data-theme="dark"] .sky > g:first-child { display: none }
 }

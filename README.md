@@ -6,6 +6,12 @@ Tautan `#engineering` dan `#design` membuka tab masing-masing. Pengunjung bisa b
 
 ## Menjalankan situs
 
+Halaman utama di `/` mengikuti tema perangkat sampai pengunjung memilih tema lewat tombol di navigasi. Pilihan disimpan di browser. Atur warna lanskap malam di `src/night.css`.
+
+Versi galeri putih ada di `/v2`. Pengunjung bisa menggeser deretan bingkai, memakai tombol panah, atau memilih bingkai untuk membuka karya. Tautan langsung `/v2#works` dan `/v2#about` membuka ruangan masing-masing. Daftar `highlights` di `src/gallery/Gallery.jsx` memilih karya pembuka dari koleksi yang sama dengan versi utama.
+
+Gerakan pengunjung galeri menggunakan enam pose berjalan, dua pose berdiri, dan tiga sudut helm. Aset karakter dibuat dengan bantuan AI dan disimpan di `public/visitor.png` serta `public/helmets.png`. Pengaturan koordinat dan langkah ada di `src/gallery/Visitor.jsx`. Pengunjung yang mengaktifkan pengurangan gerak akan langsung melihat pose akhir.
+
 Gunakan Node.js 20.19+ atau 22.12+ dan npm.
 
 ```sh
